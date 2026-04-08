@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pulse Financeiro
 
-## Getting Started
+Sistema financeiro web completo em Next.js com upload de planilhas (`.csv`, `.xlsx`, `.xls`), dashboard interativo, filtros avancados, tabela detalhada e exportacao de dados filtrados.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui
+- Recharts
+- PapaParse + XLSX
+- Deploy ready para Vercel
+
+## Funcionalidades
+
+- Upload de planilhas CSV e Excel
+- Mapeamento flexivel de colunas (aceita variacoes de nome)
+- Indicadores principais:
+	- Receita total
+	- Despesa total
+	- Lucro / Prejuizo
+	- Saldo acumulado
+	- Quantidade de lancamentos
+	- Media mensal de receitas
+	- Media mensal de despesas
+- Graficos interativos:
+	- Barras: receitas e despesas por mes
+	- Linha: evolucao do saldo acumulado
+	- Pizza: distribuicao por categoria (receitas e despesas)
+	- Comparativo: receitas vs despesas por periodo
+- Filtros em tempo real:
+	- Periodo (data inicial/final)
+	- Mes/ano
+	- Categoria
+	- Tipo
+	- Conta
+	- Forma de pagamento
+- Tabela detalhada:
+	- Busca por descricao
+	- Ordenacao por data, valor e categoria
+	- Paginacao
+	- Exportacao filtrada para CSV e Excel
+- Persistencia local da ultima base carregada (localStorage)
+- Tema claro/escuro
+- Insights automaticos:
+	- Variacao de despesas vs mes anterior
+	- Categoria com maior peso nos gastos
+
+## Estrutura de colunas esperada
+
+O parser tenta identificar automaticamente nomes semelhantes para colunas como:
+
+- Data
+- Tipo (Receita/Despesa)
+- Categoria
+- Descricao
+- Valor
+- Conta
+- Forma de pagamento
+
+Mesmo com pequenas variacoes (por exemplo `descrição`, `historico`, `vlr`, `pagamento`), o sistema tenta mapear os campos.
+
+## Como rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Aplicacao em:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Validacoes de qualidade
 
-## Learn More
+```bash
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy na Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Suba o repositorio no GitHub.
+2. Importe o projeto na Vercel.
+3. Framework detectado automaticamente: Next.js.
+4. Build command: `npm run build`.
+5. Output configurado automaticamente pelo Next.js.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Nao ha necessidade de variaveis de ambiente para o MVP atual (sem backend).
 
-## Deploy on Vercel
+## Observacoes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- O projeto inclui dados mock para testes imediatos.
+- Ao subir uma nova planilha, os dados anteriores sao substituidos.
+- A base mais recente fica salva localmente no navegador.
